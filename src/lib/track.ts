@@ -19,7 +19,14 @@ export type TrackEvent =
   | "plan_open"
   | "plan_vote"
   | "plan_send"
-  | "plan_decide";
+  | "plan_decide"
+  | "daily_open"
+  | "today_short"
+  | "note_create"
+  | "log_add"
+  | "log_share"
+  | "help_open"
+  | "help_out";
 
 export function track(event: TrackEvent, props: Record<string, string | number | boolean> = {}) {
   try {

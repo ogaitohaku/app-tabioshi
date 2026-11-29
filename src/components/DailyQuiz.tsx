@@ -21,6 +21,8 @@ const useToday = () =>
     () => null,
   );
 
+export const useQuizRecord = useRecord;
+
 /** 1日1問。毎日答えると「連続◯日」が伸びる */
 export function DailyQuiz({ quizzes, names }: { quizzes: Quiz[]; names: { [videoId: string]: string | undefined } }) {
   const [rec, setRec] = useRecord();
@@ -34,7 +36,7 @@ export function DailyQuiz({ quizzes, names }: { quizzes: Quiz[]; names: { [video
   const streak = rec.last === today || rec.last === yesterday ? rec.streak : 0;
 
   return (
-    <section className="flex flex-col gap-3 px-4">
+    <section id="quiz" className="flex scroll-mt-4 flex-col gap-3 px-4">
       <div className="flex items-end justify-between">
         <div>
           <h2 className="text-lg font-bold">今日の1問</h2>

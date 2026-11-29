@@ -4,6 +4,7 @@ import { DailyQuiz } from "@/components/DailyQuiz";
 import { FirstVisit } from "@/components/FirstVisit";
 import { ForYou } from "@/components/ForYou";
 import { HowItWorks } from "@/components/HowItWorks";
+import { TodayCard } from "@/components/TodayCard";
 import { TypeEntry } from "@/components/TypeEntry";
 import { Icon } from "@/components/Icon";
 import { PlaceRow, SampleNote, SectionHead, TripCard } from "@/components/bits";
@@ -48,6 +49,8 @@ export default function Home() {
       </header>
 
       <FirstVisit sample={IS_SAMPLE} />
+
+      <TodayCard ids={videos.map((v) => v.id)} thumbs={Object.fromEntries(videos.map((v) => [v.id, <Visual key={v.id} visual={v.visual} />]))} />
 
       <ContinueTrip
         placesByTrip={Object.fromEntries(

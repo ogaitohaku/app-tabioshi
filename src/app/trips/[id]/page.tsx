@@ -5,6 +5,7 @@ import { BackBar } from "@/components/BackBar";
 import { BookingButton, BookingDisclosure } from "@/components/BookingButton";
 import { CopyTripButton } from "@/components/CopyTripButton";
 import { PlaceRow, SampleNote } from "@/components/bits";
+import { Icon } from "@/components/Icon";
 import { SavePlaceButton } from "@/components/PlaceActions";
 import { QuizCard } from "@/components/QuizCard";
 import { RouteMap } from "@/components/RouteMap";
@@ -80,6 +81,10 @@ export default async function Trip({ params }: PageProps<"/trips/[id]">) {
           className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-card px-4 text-sm font-bold text-ink ring-1 ring-line"
         >
           同行者と決める:この旅を候補にする
+        </Link>
+        <Link href="/help" className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-card px-4 text-sm font-bold text-ink ring-1 ring-line">
+          <Icon name="help" className="h-4 w-4" />
+          旅先で困ったら(荷物・遅れ・忘れ物)
         </Link>
       </div>
 
