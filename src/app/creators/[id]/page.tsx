@@ -37,7 +37,7 @@ export default async function CreatorPage({ params }: PageProps<"/creators/[id]"
           {[
             ["旅", `${vids.length}本`],
             ["スポット", `${spots}か所`],
-            ["フォロワー", c.followers],
+            ["SNSのフォロワー", c.followers],
           ].map(([k, val]) => (
             <div key={k}>
               <dt className="text-xs text-mute">{k}</dt>
@@ -45,6 +45,7 @@ export default async function CreatorPage({ params }: PageProps<"/creators/[id]"
             </div>
           ))}
         </dl>
+        <p className="text-xs text-mute">SNSのフォロワーは本人申告の数で、タビオシの実績には入れていません。</p>
         {c.links.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2">
             {c.links.map((l) => (

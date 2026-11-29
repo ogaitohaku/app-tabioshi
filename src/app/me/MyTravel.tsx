@@ -9,6 +9,8 @@ import { Visual } from "@/components/Visual";
 import { timecode } from "@/lib/format";
 import { distanceKm, googleMapsPlaceUrl, kmLabel } from "@/lib/geo";
 import { useMyPlaces } from "@/lib/my-places";
+import { decidedPlans } from "@/lib/plan";
+import { usePlansStore } from "@/lib/plans-store";
 import { useSavedTrips } from "@/lib/saved";
 import { track } from "@/lib/track";
 
@@ -23,6 +25,9 @@ export function MyTravel({ videos, places, areas, creators }: { videos: Video[];
   const { ids: tripIds } = useSavedTrips();
   const [mine] = useMyPlaces();
   const [near, setNear] = useState<Near>({ status: "idle" });
+  const [plans] = usePlansStore();
+  // 相談で決めた場所には、一覧でも印を付ける(どれに決めたかを一覧から見分けられるように)
+  const decided = new Set(decidedPlans(plans).map((d) => d.item));
 
   const video = (id: string) => videos.find((v) => v.id === id);
   const trips = tripIds.map(video).filter((v): v is Video => Boolean(v));
@@ -72,6 +77,11 @@ export function MyTravel({ videos, places, areas, creators }: { videos: Video[];
               <Icon name={CATEGORY_ICON[p.category]} className="h-3.5 w-3.5" />
               {v?.area}
               {p.sponsored && <PrBadge />}
+              {decided.has(`p:${p.id}`) && (
+                <span className="rounded-full bg-shu-soft px-1.5 text-xs font-bold text-shu" data-decided-badge>
+                  決めた行き先
+                </span>
+              )}
               {km !== undefined && (
                 <span className="num ml-auto inline-flex shrink-0 items-center gap-0.5 text-sm text-ink" data-km>
                   <Icon name="pin" className="h-3.5 w-3.5" />
@@ -123,7 +133,8 @@ export function MyTravel({ videos, places, areas, creators }: { videos: Video[];
               onClick={locate}
               disabled={near.status === "locating"}
               aria-busy={near.status === "locating"}
-              className="btn btn-main"
+              // 上に「決めた行き先」があるときは、そちらの「地図で開く」を主な操作にする(朱の塗りは1画面に1つ)
+              className={`btn ${decided.size ? "btn-sub" : "btn-main"}`}
             >
               <Icon name="pin" className="h-4 w-4" />
               {near.status === "ok" ? "いまの場所で並べ直す" : near.status === "locating" ? "場所を確かめています…" : "旅先で:いまいる場所から近い順に並べる"}

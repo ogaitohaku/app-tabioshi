@@ -106,6 +106,7 @@ function Builder({ candidates }: { candidates: PlanCandidate[] }) {
   }
 
   const past = Object.values(store.plans).sort((a, b) => b.at.localeCompare(a.at));
+  const cmap = byKey(candidates);
 
   const option = (c: PlanCandidate) => {
     const on = chosen.includes(c.key);
@@ -155,19 +156,27 @@ function Builder({ candidates }: { candidates: PlanCandidate[] }) {
             これまでの相談
           </h2>
           <ul className="flex flex-col gap-2">
-            {past.map(({ plan }) => (
-              <li key={plan.id}>
-                <a
-                  href={`/pick#p=${encodePlan(plan)}`}
-                  className="flex min-h-11 items-center justify-between gap-3 rounded-xl border border-line bg-card px-4 py-2.5"
-                >
-                  <span className="min-w-0 truncate font-bold">{plan.title}</span>
-                  <span className="num shrink-0 text-xs text-mute">
-                    {Object.keys(plan.votes).length}人が回答 ・ 候補{plan.items.length}つ
-                  </span>
-                </a>
-              </li>
-            ))}
+            {past.map(({ plan }) => {
+              const d = plan.decided?.item ? cmap.get(plan.decided.item) : undefined;
+              return (
+                <li key={`${plan.id}:${plan.items.join(",")}`}>
+                  <a
+                    href={`/pick#p=${encodePlan(plan)}`}
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 rounded-xl border border-line bg-card px-4 py-2.5"
+                  >
+                    <span className="min-w-0 truncate font-bold">{plan.title}</span>
+                    <span className="num shrink-0 text-xs text-mute">
+                      {Object.keys(plan.votes).length}人が回答 ・ 候補{plan.items.length}つ
+                    </span>
+                    {d && (
+                      <span className="w-full text-xs font-bold text-shu" data-past-decided>
+                        決めた行き先:{d.title}
+                      </span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </section>
       )}

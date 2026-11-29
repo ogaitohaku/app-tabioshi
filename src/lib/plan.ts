@@ -234,6 +234,17 @@ export function migratePlansStore(raw: unknown): PlansStore {
   return { me, plans };
 }
 
+/**
+ * この端末に残っている相談のうち、行き先が決まっているもの(新しく開いた順)。
+ * 決定を取り消したもの(item が null)は入れない。マイ旅の「決めた行き先」に使う
+ */
+export function decidedPlans(store: PlansStore) {
+  return Object.values(store.plans)
+    .filter((e) => e.plan.decided?.item)
+    .sort((a, b) => b.at.localeCompare(a.at))
+    .map((e) => ({ plan: e.plan, item: e.plan.decided!.item as PlanItem, at: e.at }));
+}
+
 /** 相談を1件入れる。古いものから消して20件までにする */
 export function withPlan(store: PlansStore, plan: Plan, now = new Date().toISOString()): PlansStore {
   const plans = { ...store.plans, [planKey(plan)]: { plan, at: now } };

@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
+  decidedPlans,
   decodePlan,
   encodePlan,
   LEGACY_T,
@@ -12,6 +13,7 @@ import {
   mergePlans,
   migratePlansStore,
   type Plan,
+  type PlansStore,
   planKey,
   tally,
   withDecision,
@@ -115,4 +117,22 @@ test("壊れた保存データ: 読めない相談だけを外し、ほかは残
   assert.equal(Object.keys(s.plans).length, 2);
   assert.deepEqual(migratePlansStore(null), { me: "", plans: {} });
   assert.deepEqual(migratePlansStore("壊れた"), { me: "", plans: {} });
+});
+
+test("決めた行き先: 決まった相談だけを新しく開いた順に。取り消したものは出さない", () => {
+  const base: Plan = { v: 1, id: "dec0000001", title: "小樽", by: "ゆう", items: ["p:otaru-canal", "p:akari"], votes: {} };
+  let store: PlansStore = { me: "ゆう", plans: {} };
+  store = withPlan(store, withDecision(base, "p:akari", 100), "2026-10-16T01:00:00.000Z");
+  const other = { ...base, id: "dec0000002", title: "別府" };
+  store = withPlan(store, withDecision(other, "p:otaru-canal", 100), "2026-10-16T02:00:00.000Z");
+  const undone = { ...base, id: "dec0000003", title: "取り消し" };
+  store = withPlan(store, withDecision(withDecision(undone, "p:akari", 100), null, 200), "2026-10-16T03:00:00.000Z");
+  store = withPlan(store, { ...base, id: "dec0000004", title: "未決定" }, "2026-10-16T04:00:00.000Z");
+  assert.deepEqual(
+    decidedPlans(store).map((d) => [d.plan.title, d.item]),
+    [
+      ["別府", "p:otaru-canal"],
+      ["小樽", "p:akari"],
+    ],
+  );
 });

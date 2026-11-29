@@ -1,4 +1,5 @@
 // 画面からはこのファイル経由でデータを読む。データの置き場所(今はファイル、のちにデータベース)を変えても画面は変えずに済む。
+import { howTos } from "@/data/howto";
 import { areas, creators, learn, places, quizzes, videos } from "@/data/sample";
 import { TYPES } from "@/data/travelType";
 import type { PlaceCategory, Theme, Visual } from "@/data/types";
@@ -94,6 +95,9 @@ export type PlanCandidate = {
   sponsored: boolean;
   visual: Visual;
   videoId: string;
+  /** 場所だけ。決めた行き先から地図・住所へすぐ行けるように */
+  address?: string;
+  lngLat?: [number, number];
 };
 
 export function planCandidates(): PlanCandidate[] {
@@ -124,7 +128,12 @@ export function planCandidates(): PlanCandidate[] {
       sponsored: !!p.sponsored,
       visual: p.visual,
       videoId: p.videoId,
+      address: p.address,
+      lngLat: p.lngLat,
     };
   });
   return [...trips, ...spots];
 }
+
+// 使い方動画
+export const allHowTos = () => howTos;
