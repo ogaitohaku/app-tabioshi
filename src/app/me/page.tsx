@@ -16,6 +16,16 @@ export default function MyTrips() {
       <h1 className="text-2xl font-bold">マイ旅</h1>
       <p className="text-sm text-ink2">コピーした旅と「行きたい」で保存した場所が並びます。旅先では、いまいる場所から近い順に見返せます。</p>
       <DecidedTrips candidates={planCandidates()} />
+      <Link href="/notes" className="flex items-center gap-3 rounded-xl border border-line bg-card p-4" data-notes-entry>
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-shu-soft text-shu">
+          <Icon name="pen" className="h-5 w-5" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-bold">旅ノート</span>
+          <span className="block text-sm text-ink2">行った絶景・宿・お店を旅ごとに記録して、リンクでシェアできます</span>
+        </span>
+        <Icon name="arrow" className="h-4 w-4 shrink-0 text-mute" />
+      </Link>
       <Link href="/pick" className="flex items-center gap-3 rounded-xl border border-line bg-card p-4">
         <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-shu-soft text-shu">
           <Icon name="share" className="h-5 w-5" />
@@ -27,6 +37,11 @@ export default function MyTrips() {
         <Icon name="arrow" className="h-4 w-4 shrink-0 text-mute" />
       </Link>
       <MyTravel videos={allVideos()} places={allPlaces()} areas={allAreas()} creators={allCreators()} />
+      <Link href="/help" className="flex items-center gap-3 rounded-xl border border-line bg-card p-4">
+        <Icon name="help" className="h-5 w-5 shrink-0 text-ink2" />
+        <span className="min-w-0 flex-1 font-bold">旅先で困ったとき(荷物・遅れ・忘れ物)</span>
+        <Icon name="arrow" className="h-4 w-4 shrink-0 text-mute" />
+      </Link>
       <div className="-mx-4 mt-4">
         <TypeEntry names={Object.fromEntries(allTravelTypes().map((t) => [t.code, t.name]))} />
       </div>

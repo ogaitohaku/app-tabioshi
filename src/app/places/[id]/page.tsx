@@ -5,6 +5,7 @@ import { BackBar } from "@/components/BackBar";
 import { BookingButton, BookingDisclosure } from "@/components/BookingButton";
 import { CATEGORY_ICON, PrBadge, SampleNote, Stars } from "@/components/bits";
 import { Icon } from "@/components/Icon";
+import { AddToNoteButton } from "@/components/AddToNoteButton";
 import { SavePlaceButton, VisitedButton } from "@/components/PlaceActions";
 import { ShareButton } from "@/components/ShareButton";
 import { SharedBanner } from "@/components/SharedBanner";
@@ -110,6 +111,9 @@ export default async function PlacePage({ params }: PageProps<"/places/[id]">) {
               地図で開く
             </a>
           </div>
+          <div className="flex [&>button]:w-full">
+            <AddToNoteButton placeId={p.id} category={p.category} name={p.name} />
+          </div>
         </div>
 
         {/* 4. 推しのひとこと(朱は動画へのリンクの文字だけ) */}
@@ -175,6 +179,14 @@ export default async function PlacePage({ params }: PageProps<"/places/[id]">) {
             </div>
           ))}
         </section>
+      )}
+
+      {s && (
+        <Link href="/help#luggage-keep" className="mx-4 mt-6 flex items-center gap-3 rounded-xl border border-line bg-card p-3">
+          <Icon name="help" className="h-5 w-5 shrink-0 text-ink2" />
+          <span className="min-w-0 flex-1 text-sm font-bold">チェックアウト後の荷物、どうする?</span>
+          <Icon name="arrow" className="h-4 w-4 shrink-0 text-mute" />
+        </Link>
       )}
 
       <SampleNote className="mt-8 px-4" />

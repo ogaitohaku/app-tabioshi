@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/map",
     "/welcome",
     "/about",
+    "/help",
     "/type",
     ...allTravelTypes().map((t) => `/type/${t.code}`),
     "/terms",

@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { Area, Creator, Place, Video } from "@/data/types";
 import { CATEGORY_ICON, PrBadge, TripCard } from "@/components/bits";
 import { Icon } from "@/components/Icon";
+import { AddToNoteButton } from "@/components/AddToNoteButton";
 import { SavePlaceButton, VisitedButton } from "@/components/PlaceActions";
 import { Visual } from "@/components/Visual";
 import { timecode } from "@/lib/format";
@@ -101,6 +102,7 @@ export function MyTravel({ videos, places, areas, creators }: { videos: Video[];
             <Icon name="map" className="h-4 w-4" />
             地図
           </a>
+          <AddToNoteButton placeId={p.id} category={p.category} name={p.name} iconOnly />
           {mine.saved[p.id] && (
             <span className="ml-auto">
               <SavePlaceButton placeId={p.id} iconOnly />

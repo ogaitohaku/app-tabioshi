@@ -1,4 +1,5 @@
 // 画面からはこのファイル経由でデータを読む。データの置き場所(今はファイル、のちにデータベース)を変えても画面は変えずに済む。
+import { helpTopics } from "@/data/help";
 import { howTos } from "@/data/howto";
 import { areas, creators, learn, places, quizzes, videos } from "@/data/sample";
 import { TYPES } from "@/data/travelType";
@@ -137,3 +138,7 @@ export function planCandidates(): PlanCandidate[] {
 
 // 使い方動画
 export const allHowTos = () => howTos;
+
+// 旅先の困りごと案内
+export { emergency as helpEmergency } from "@/data/help";
+export const allHelpTopics = () => helpTopics;
